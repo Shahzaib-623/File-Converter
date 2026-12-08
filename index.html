@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DocuFlow Studio — Smart File Converter &amp; PDF Editor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div class="brand" id="navHomeBtn" role="button" tabindex="0" aria-label="DocuFlow Studio Home">
+        <div class="brand-mark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <path d="M9 15l2 2 4-4"/>
+          </svg>
+        </div>
+        <span>DocuFlow</span>
+        <span class="brand-badge">STUDIO</span>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary">
+        <button class="nav-link active" data-nav-filter="all">All Tools</button>
+        <button class="nav-link" data-nav-filter="office">Office &harr; PDF</button>
+        <button class="nav-link" data-nav-filter="image">Images</button>
+        <button class="nav-link" data-nav-filter="organize">Organize PDF</button>
+        <button class="nav-link highlight" id="navEditPdfBtn">Edit PDF</button>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="helpModalBtn" title="Keyboard Shortcuts &amp; Usability Guide (?)" aria-label="Keyboard shortcuts and usability guide">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="themeToggleBtn" title="Toggle Dark/Light Mode" aria-label="Toggle color theme">
+          <svg id="themeIconSun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <button class="btn btn-primary btn-sm" id="headerQuickEditBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+          </svg>
+          PDF Studio
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="mainContent">
+    <!-- HOME VIEW -->
+    <section id="homeView">
+      <div class="hero">
+        <div class="hero-pill">
+          <span class="hero-pill-dot"></span>
+          100% Local Browser Processing &bull; Zero Server Uploads
+        </div>
+        <h1>Convert, edit &amp; master documents in <span>one sleek studio</span></h1>
+        <p>
+          Transform Word, Excel, PowerPoint, and images effortlessly to and from PDF, or launch the Interactive PDF Studio to annotate, redact, sign, and reorganize pages with instant live previews.
+        </p>
+        <div class="hero-cta-row">
+          <button type="button" class="btn btn-primary btn-lg" id="heroStartEditBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+            </svg>
+            Launch PDF Editor
+          </button>
+          <a href="#toolsSection" class="btn btn-secondary btn-lg">
+            Browse 14 Tools
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>
+            </svg>
+          </a>
+        </div>
+        <div class="hero-metrics" aria-label="Platform highlights">
+          <div class="metric-chip"><strong>14</strong> Built-in Tools</div>
+          <div class="metric-chip"><strong>2-Way</strong> Office &amp; Image Support</div>
+          <div class="metric-chip"><strong>Ctrl + K</strong> Quick Search</div>
+        </div>
+      </div>
+
+      <!-- Recent Tools Quick Access (populated dynamically when history exists) -->
+      <div id="recentToolsBar" class="recent-tools-bar hidden" aria-label="Recently used tools">
+        <span class="recent-label">Recent:</span>
+        <div id="recentToolsList" class="recent-tools-list"></div>
+      </div>
+
+      <div class="toolbar-filter" id="toolsSection">
+        <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="Tool categories">
+          <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All Tools</button>
+          <button class="filter-tab" data-filter="office" role="tab" aria-selected="false">Office &harr; PDF</button>
+          <button class="filter-tab" data-filter="image" role="tab" aria-selected="false">Images (JPG / PNG / PDF)</button>
+          <button class="filter-tab" data-filter="edit" role="tab" aria-selected="false">PDF Editor &amp; Sign</button>
+          <button class="filter-tab" data-filter="organize" role="tab" aria-selected="false">Merge, Split &amp; Organize</button>
+        </div>
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="search" id="toolSearchInput" placeholder="Search tools (e.g. Excel, JPG, Edit)..." aria-label="Search tools" />
+          <kbd class="search-kbd" aria-hidden="true">Ctrl K</kbd>
+        </div>
+      </div>
+
+      <div class="tools-grid" id="toolsGrid"></div>
+
+      <div class="trust-strip">
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <h4>Zero-Upload Privacy</h4>
+          <p>All parsing, rendering, and conversion run locally inside your browser using HTML5 Canvas &amp; JS engines.</p>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <h4>Full Office Suite Support</h4>
+          <p>Convert Word (.docx), Excel (.xlsx/.csv), and PowerPoint (.pptx) decks cleanly with live visual previews.</p>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </div>
+          <h4>Interactive PDF Studio</h4>
+          <p>Add text, draw freehand, highlight, whiteout sensitive info, place signatures, and reorder or rotate pages.</p>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h4>Guided HCI Workflow</h4>
+          <p>Step-by-step progress tracking, error prevention checks, keyboard shortcuts, clipboard paste, and instant samples.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONVERTER WORKSPACE VIEW -->
+    <section id="workspaceView" class="hidden">
+      <div class="workspace-header">
+        <div class="workspace-title-wrap">
+          <button class="back-btn" id="backToHomeBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+            </svg>
+            All Tools
+          </button>
+          <div class="workspace-title">
+            <h2 id="wsTitle">Tool Title</h2>
+            <p id="wsDesc">Tool description</p>
+          </div>
+        </div>
+        <div id="wsHeaderExtra">
+          <span class="ws-format-badge" id="wsFormatBadge">CLIENT-SIDE</span>
+        </div>
+      </div>
+
+      <!-- HCI Guided Workflow Stepper -->
+      <ol class="workflow-stepper" id="wsStepper" aria-label="Conversion workflow steps">
+        <li class="step-pill active" data-step="1">
+          <span class="step-num">1</span>
+          <span class="step-text">Select Files</span>
+        </li>
+        <li class="step-connector" aria-hidden="true"></li>
+        <li class="step-pill" data-step="2">
+          <span class="step-num">2</span>
+          <span class="step-text">Configure &amp; Queue</span>
+        </li>
+        <li class="step-connector" aria-hidden="true"></li>
+        <li class="step-pill" data-step="3">
+          <span class="step-num">3</span>
+          <span class="step-text">Preview &amp; Download</span>
+        </li>
+      </ol>
+
+      <!-- Dropzone -->
+      <div id="wsDropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload files by clicking, pressing Enter, or dragging and dropping">
+        <div class="dropzone-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+        </div>
+        <h3 id="dzTitle">Drop your files here</h3>
+        <p id="dzSubtitle">Accepted formats: PDF</p>
+        <p class="dz-tip" id="dzPasteHint">Tip: You can also drag &amp; drop or press Enter to browse files.</p>
+        <div class="dropzone-actions">
+          <button type="button" class="btn btn-primary btn-lg" id="dzSelectBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Select File(s)
+          </button>
+          <button type="button" class="btn btn-secondary btn-lg" id="dzSampleBtn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Try with Sample File
+          </button>
+        </div>
+        <input type="file" id="wsFileInput" class="hidden" />
+      </div>
+
+      <!-- Active Stage (shown once files are loaded) -->
+      <div id="wsStage" class="converter-stage hidden">
+        <div class="stage-panel">
+          <div class="stage-panel-header">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <h3 id="stageFilesHeading">Selected Files</h3>
+              <span class="queue-summary-pill" id="queueSummaryPill">0 files</span>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn btn-secondary btn-sm" id="addMoreFilesBtn">+ Add More</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="clearFilesBtn">Clear All</button>
+            </div>
+          </div>
+
+          <div class="file-list" id="fileList"></div>
+
+          <div id="stagePreviewArea" class="preview-box hidden"></div>
+
+          <div id="stageProgressWrap" class="progress-wrap hidden" aria-live="polite">
+            <div style="display:flex;justify-content:space-between;font-size:0.86rem;font-weight:600;">
+              <span id="progressLabel">Processing...</span>
+              <span id="progressPct">0%</span>
+            </div>
+            <div class="progress-bar-track">
+              <div class="progress-bar-fill" id="progressBarFill"></div>
+            </div>
+          </div>
+
+          <div id="stageResultCard" class="result-card hidden" aria-live="polite">
+            <div class="result-info">
+              <h4 id="resultTitle">Conversion Complete!</h4>
+              <p id="resultSummary">Your converted file is ready.</p>
+            </div>
+            <div class="result-actions" id="resultActions"></div>
+          </div>
+        </div>
+
+        <aside class="stage-panel">
+          <div class="stage-panel-header">
+            <h3>Conversion Options</h3>
+          </div>
+          <div id="wsOptionsForm"></div>
+          <div id="wsValidationBanner" class="validation-banner hidden" role="status" aria-live="polite"></div>
+          <button type="button" class="btn btn-primary btn-lg" style="width:100%;margin-top:8px;" id="processActionBtn">
+            Convert Now
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PDF EDITOR STUDIO VIEW -->
+    <section id="editorView" class="hidden">
+      <div class="workspace-header" style="padding-bottom:14px;">
+        <div class="workspace-title-wrap">
+          <button class="back-btn" id="editorBackBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+            </svg>
+            All Tools
+          </button>
+          <div class="workspace-title">
+            <h2>Interactive PDF Studio</h2>
+            <p id="editorFileNameLabel">Upload any PDF or start with a sample document to edit text, draw, highlight, sign, and organize pages.</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-secondary btn-sm" id="editorOpenNewBtn">Open Another PDF</button>
+          <button class="btn btn-primary" id="editorExportBtn" disabled title="Export Edited PDF (Ctrl+S)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Export Edited PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Editor Dropzone (when no PDF loaded yet) -->
+      <div id="editorDropzone" class="dropzone" tabindex="0" role="button" aria-label="Open a PDF file by clicking, pressing Enter, or dragging and dropping">
+        <div class="dropzone-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+          </svg>
+        </div>
+        <h3>Open a PDF to Edit</h3>
+        <p>Add text, annotate, highlight, draw, whiteout, insert images or signatures, and reorganize pages.</p>
+        <div class="dropzone-actions">
+          <button type="button" class="btn btn-primary btn-lg" id="editorSelectFileBtn">Choose PDF File</button>
+          <button type="button" class="btn btn-secondary btn-lg" id="editorSampleBtn">Open Sample PDF</button>
+          <button type="button" class="btn btn-ghost btn-lg" id="editorBlankBtn">Start Blank PDF</button>
+        </div>
+        <input type="file" id="editorFileInput" accept=".pdf,application/pdf" class="hidden" />
+      </div>
+
+      <!-- Active Editor Studio -->
+      <div id="editorShell" class="editor-shell hidden">
+        <div class="editor-toolbar">
+          <div class="editor-tool-group">
+            <button class="tool-btn active" data-editor-tool="select" title="Select &amp; Move (V)" aria-pressed="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/></svg>
+              Select
+            </button>
+            <button class="tool-btn" data-editor-tool="text" title="Click on page to add text (T)" aria-pressed="false">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+              Add Text
+            </button>
+            <button class="tool-btn" data-editor-tool="draw" title="Freehand Pen (D)" aria-pressed="false">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+              Draw
+            </button>
+            <button class="tool-btn" data-editor-tool="highlight" title="Highlight Area (H)" aria-pressed="false">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l-6 6v3h9l3-3"/><path d="M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>
+              Highlight
+            </button>
+          </div>
+          <div class="editor-tool-group">
+            <button class="tool-btn" data-editor-tool="rect" title="Draw Rectangle (R)" aria-pressed="false">Rect</button>
+            <button class="tool-btn" data-editor-tool="circle" title="Draw Ellipse (C)" aria-pressed="false">Circle</button>
+            <button class="tool-btn" data-editor-tool="line" title="Draw Line (L)" aria-pressed="false">Line</button>
+            <button class="tool-btn" data-editor-tool="whiteout" title="Whiteout / Redact Box (W)" aria-pressed="false">Whiteout</button>
+          </div>
+          <div class="editor-tool-group">
+            <button class="tool-btn" id="editorAddImageBtn" title="Insert Image (or paste Ctrl+V)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              Image
+            </button>
+            <button class="tool-btn" id="editorSignBtn" title="Draw or Type E-Signature">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 20H7L3 16a1 1 0 0 1 0-1.4l9.6-9.6a2 2 0 0 1 2.8 0l4.2 4.2a2 2 0 0 1 0 2.8L13 18"/></svg>
+              Sign
+            </button>
+            <input type="file" id="editorImgInput" accept="image/*" class="hidden" />
+          </div>
+          <div class="editor-tool-group">
+            <button class="tool-btn" id="editorUndoBtn" title="Undo (Ctrl+Z)" disabled>Undo</button>
+            <button class="tool-btn" id="editorRedoBtn" title="Redo (Ctrl+Y)" disabled>Redo</button>
+            <button class="tool-btn" id="editorClearPageBtn" title="Clear edits on current page">Clear Page</button>
+          </div>
+          <div class="editor-tool-group" style="margin-left:auto;">
+            <button class="tool-btn" id="editorZoomOutBtn" title="Zoom Out (-)" aria-label="Zoom out">-</button>
+            <button class="tool-btn" id="editorZoomLabel" title="Reset Zoom to 100%" style="min-width:52px;justify-content:center;font-weight:700;">100%</button>
+            <button class="tool-btn" id="editorZoomInBtn" title="Zoom In (+)" aria-label="Zoom in">+</button>
+          </div>
+        </div>
+
+        <div class="editor-subbar">
+          <label>Font
+            <select id="edFontFamily">
+              <option value="Helvetica">Helvetica (Sans)</option>
+              <option value="TimesRoman">Times New Roman</option>
+              <option value="Courier">Courier (Mono)</option>
+            </select>
+          </label>
+          <label>Size
+            <input type="number" id="edFontSize" value="16" min="8" max="72" style="width:62px;" />
+          </label>
+          <label>Color
+            <input type="color" id="edColor" value="#111827" />
+          </label>
+          <label>Fill
+            <select id="edFillMode">
+              <option value="none">Outline Only</option>
+              <option value="solid">Solid Fill</option>
+            </select>
+          </label>
+          <label>Stroke
+            <input type="number" id="edStrokeWidth" value="3" min="1" max="24" style="width:58px;" />
+          </label>
+          <span class="editor-page-status" id="edPageStatus">Page 1 of 1</span>
+          <span id="edHintText" style="margin-left:auto;color:var(--text-muted);font-weight:500;">
+            Tip: Select a tool and click or drag on the PDF page.
+          </span>
+        </div>
+
+        <div class="editor-body">
+          <aside class="editor-sidebar">
+            <div class="editor-sidebar-header">
+              <span style="font-size:0.78rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em;">Pages</span>
+              <button class="btn btn-secondary btn-sm" id="editorAddBlankPageBtn" title="Insert Blank A4 Page">+ Page</button>
+            </div>
+            <div id="editorPagesList" style="display:flex;flex-direction:column;gap:10px;"></div>
+          </aside>
+
+          <div class="editor-canvas-viewport" id="editorViewport">
+            <div class="editor-page-stage" id="editorPageStage">
+              <canvas class="pdf-render-layer" id="edPdfCanvas"></canvas>
+              <canvas class="pdf-draw-layer" id="edDrawCanvas"></canvas>
+              <div class="editor-overlay-layer" id="edOverlayLayer"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <strong>DocuFlow Studio</strong> &mdash; Client-side Document Conversion &amp; PDF Editing Suite. Powered by pdf-lib, PDF.js, SheetJS, Mammoth, PptxGenJS &amp; HTML5 Canvas.
+  </footer>
+
+  <!-- Signature Modal -->
+  <div id="signatureModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sigModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="sigModalTitle">Create E-Signature</h3>
+        <button class="mini-icon-btn" id="closeSigModalBtn" aria-label="Close signature dialog" style="font-size:1.2rem;">&times;</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:14px;">
+        <button class="btn btn-secondary btn-sm" id="sigTabDraw">Draw Signature</button>
+        <button class="btn btn-ghost btn-sm" id="sigTabType">Type Signature</button>
+      </div>
+      <div id="sigDrawPane">
+        <canvas id="sigPadCanvas" class="sig-pad-canvas" width="460" height="170"></canvas>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">
+          <label style="font-size:0.82rem;font-weight:600;display:flex;align-items:center;gap:8px;">
+            Ink Color <input type="color" id="sigColorInput" value="#0f172a" />
+          </label>
+          <button class="btn btn-ghost btn-sm" id="sigClearBtn">Clear Pad</button>
+        </div>
+      </div>
+      <div id="sigTypePane" class="hidden">
+        <input type="text" id="sigTypeInput" placeholder="Type your full name..." style="width:100%;padding:14px;font-family:'Caveat',cursive;font-size:2rem;border:1.5px solid var(--border-strong);border-radius:10px;text-align:center;" />
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px;">
+        <button class="btn btn-secondary" id="sigCancelBtn">Cancel</button>
+        <button class="btn btn-primary" id="sigInsertBtn">Place Signature on PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Usability & Keyboard Shortcuts Modal -->
+  <div id="helpModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header">
+        <h3 id="helpModalTitle">Usability &amp; Keyboard Shortcuts</h3>
+        <button class="mini-icon-btn" id="closeHelpModalBtn" aria-label="Close help dialog" style="font-size:1.2rem;">&times;</button>
+      </div>
+      <div class="help-grid">
+        <div class="help-section">
+          <h4>Global Navigation</h4>
+          <ul class="shortcut-list">
+            <li><span>Quick tool search</span><kbd>Ctrl + K</kbd></li>
+            <li><span>Close modal / clear search</span><kbd>Esc</kbd></li>
+            <li><span>Paste image from clipboard</span><kbd>Ctrl + V</kbd></li>
+            <li><span>Browse files on focused dropzone</span><kbd>Enter / Space</kbd></li>
+          </ul>
+        </div>
+        <div class="help-section">
+          <h4>PDF Editor Studio</h4>
+          <ul class="shortcut-list">
+            <li><span>Select / Text / Draw / Highlight</span><kbd>V / T / D / H</kbd></li>
+            <li><span>Rect / Circle / Line / Whiteout</span><kbd>R / C / L / W</kbd></li>
+            <li><span>Undo / Redo edit</span><kbd>Ctrl+Z / Ctrl+Y</kbd></li>
+            <li><span>Delete selected item</span><kbd>Del / Backspace</kbd></li>
+            <li><span>Switch pages</span><kbd>PgUp / PgDn</kbd></li>
+            <li><span>Export edited PDF</span><kbd>Ctrl + S</kbd></li>
+          </ul>
+        </div>
+      </div>
+      <div class="help-note">
+        <strong>Privacy &amp; Error Prevention:</strong> Every conversion validates file types upfront and executes 100% locally in your browser—no files are ever uploaded to external servers.
+      </div>
+      <div style="display:flex;justify-content:flex-end;margin-top:16px;">
+        <button class="btn btn-primary btn-sm" id="helpDoneBtn">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Local Vendor Libraries -->
+  <script src="vendor/pdf-lib.min.js"></script>
+  <script src="vendor/pdf.min.js"></script>
+  <script src="vendor/jspdf.umd.min.js"></script>
+  <script src="vendor/jspdf.plugin.autotable.min.js"></script>
+  <script src="vendor/xlsx.full.min.js"></script>
+  <script src="vendor/mammoth.browser.min.js"></script>
+  <script src="vendor/html2canvas.min.js"></script>
+  <script src="vendor/jszip.min.js"></script>
+  <script src="vendor/pptxgen.bundle.js"></script>
+
+  <script>
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdf.worker.min.js';
+    }
+  </script>
+
+  <!-- App Modules -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
